@@ -128,5 +128,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 502bc04311c616b49a1fdd42fd62a0bd, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _speed: 15
-  _lifeTime: 1.5
+  _data: {fileID: 11400000, guid: 2fcb175e9989d2641ba8d0a6680d9934, type: 2}

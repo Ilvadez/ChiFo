@@ -3,29 +3,31 @@ using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    [SerializeField] private float _fireRate;
+    // [SerializeField] private float _fireRate;
+    [SerializeField] private WeaponData _data;
     [SerializeField] private Projectile _prefabProjectile;
-    [SerializeField] private int _capacityPool;
-    private List<Projectile> _projectilesPool;
+    // [SerializeField] private int _capacityPool;
     private float _timeSinceLastShoot;
+    private ObjectsPool _projectilePool;
     void Awake()
     {
-        _timeSinceLastShoot = _fireRate;
+        _timeSinceLastShoot = _data.FireRate;
+        _projectilePool = new ObjectsPool(_data.MaxCapacityPool);
     }
     void Start()
     {
-        CreatePool(_capacityPool);
+        _projectilePool.CreatePool(_prefabProjectile.gameObject, this.transform);
     }
     void Update()
     {
-        _timeSinceLastShoot = Mathf.Min(_timeSinceLastShoot + Time.deltaTime, _fireRate);
+        _timeSinceLastShoot = Mathf.Min(_timeSinceLastShoot + Time.deltaTime, _data.FireRate);
     }
     public void Shoot()
     {
-        if(CanShoot(_timeSinceLastShoot, _fireRate))
+        if(CanShoot(_timeSinceLastShoot, _data.FireRate))
         {
             _timeSinceLastShoot = 0;
-            Projectile projectile = GetProjectileFromPool();
+            Projectile projectile = _projectilePool.GetProjectileFromPool().GetComponent<Projectile>();
             projectile.Launch(transform.position, transform.up);
             projectile.gameObject.SetActive(true);
         }
@@ -33,26 +35,5 @@ public class Weapon : MonoBehaviour
     private bool CanShoot(float timeSinceLastShoot, float fireRate)
     {
         return timeSinceLastShoot >= fireRate;
-    }
-    private void CreatePool(int capacity)
-    {
-        _projectilesPool = new(capacity);
-        for(int i = 0; i < capacity; i++)
-        {
-            Projectile projectile = Instantiate<Projectile>(_prefabProjectile, this.transform);
-            _projectilesPool.Add(projectile);
-            projectile.gameObject.SetActive(false);
-        }
-    }
-    private Projectile GetProjectileFromPool()
-    {
-        foreach(var i in _projectilesPool)
-        {
-            if(!i.gameObject.activeSelf)
-            {
-                return i;
-            }
-        }
-        return null;
     }
 }

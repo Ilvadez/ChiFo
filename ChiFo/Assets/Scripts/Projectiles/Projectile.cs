@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    [SerializeField] private float _speed;
-    [SerializeField] private float _lifeTime;
+    // [SerializeField] private float _speed;
+    // [SerializeField] private float _lifeTime;
+    [SerializeField] private ProjectilesData _data;
     private float _currentLifeTime;
     private Rigidbody2D _rigidBody2D;
     private Vector2 _direction;
@@ -14,7 +15,7 @@ public class Projectile : MonoBehaviour
     }
     void OnEnable()
     {
-        _currentLifeTime = _lifeTime;
+        _currentLifeTime = _data.LifeTime;
     }
     void Update()
     {
@@ -38,7 +39,7 @@ public class Projectile : MonoBehaviour
     {
         _direction = direction;
         transform.position = position;
-        UpdateVelocity(_direction, _speed);
+        UpdateVelocity(_direction, _data.Speed);
     }
     private void Move()
     {
