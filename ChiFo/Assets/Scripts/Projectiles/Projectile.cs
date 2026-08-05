@@ -2,8 +2,6 @@ using UnityEngine;
 
 public class Projectile : MonoBehaviour
 {
-    // [SerializeField] private float _speed;
-    // [SerializeField] private float _lifeTime;
     [SerializeField] private ProjectilesData _data;
     private float _currentLifeTime;
     private Rigidbody2D _rigidBody2D;
@@ -56,5 +54,14 @@ public class Projectile : MonoBehaviour
     private void UpdateVelocity(Vector2 direction, float speed)
     {
         _velocity = direction * speed;
+    }
+
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(!collision.CompareTag("Enemy"))
+        {
+            return;
+        }
+        _currentLifeTime = 0f;
     }
 }
