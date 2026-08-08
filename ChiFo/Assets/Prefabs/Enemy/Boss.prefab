@@ -43,9 +43,11 @@ GameObject:
   - component: {fileID: 2554625222968061115}
   - component: {fileID: 5980493379428533134}
   - component: {fileID: -2371464324291049335}
+  - component: {fileID: 1529973208128799421}
+  - component: {fileID: 8373386431673098611}
   m_Layer: 0
   m_Name: Boss
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -178,7 +180,7 @@ BoxCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
@@ -194,3 +196,34 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.548, y: 1.516}
   m_EdgeRadius: 0
+--- !u!114 &1529973208128799421
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5541123490914258011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a9044cba60108fa43851c876cb8e9103, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SingleShotData:
+    _singleShotPosition: {fileID: 5632725415291906672}
+    _prefabSingleShot: {fileID: 3272359974312570635, guid: 0dea205fb8c685649a90182686b19ee4, type: 3}
+    _coolDown: 2
+    _threshold: 1
+    _rotationTime: 1
+  Player: {fileID: 1326545525210019954, guid: b83f58fbc4bcbcf4694da8d68face6c5, type: 3}
+--- !u!114 &8373386431673098611
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5541123490914258011}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b25c8e4824d92a4798dfe180916c312, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
