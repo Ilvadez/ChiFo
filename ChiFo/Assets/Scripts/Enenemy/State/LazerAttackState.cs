@@ -1,0 +1,30 @@
+using UnityEngine;
+
+public class LazerAttackState : IState
+{
+    private EnemyController _controller;
+    private Transform[] _linePoints;
+    public LazerAttackState(EnemyController controller)
+    {
+        _controller = controller;
+    }
+    public void Enter()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void Exit()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void FixedUpdate()
+    {
+        throw new System.NotImplementedException();
+    }
+
+    public void Update()
+    {
+        throw new System.NotImplementedException();
+    }
+}

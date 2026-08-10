@@ -208,13 +208,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a9044cba60108fa43851c876cb8e9103, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SingleShotData:
-    _singleShotPosition: {fileID: 5632725415291906672}
-    _prefabSingleShot: {fileID: 3272359974312570635, guid: 0dea205fb8c685649a90182686b19ee4, type: 3}
-    _coolDown: 2
-    _threshold: 1
-    _rotationTime: 1
-  Player: {fileID: 1326545525210019954, guid: b83f58fbc4bcbcf4694da8d68face6c5, type: 3}
+  _firePoint: {fileID: 5632725415291906672}
+  SingleShotData: {fileID: 11400000, guid: ca54d2581521e5141a35a9cb1f3d67fb, type: 2}
+  MovementStateData: {fileID: 11400000, guid: aff2089ebceee0a4ba839c5bb1c7cfc8, type: 2}
+  AvailableMovementPositions:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  Player: {fileID: 0}
 --- !u!114 &8373386431673098611
 MonoBehaviour:
   m_ObjectHideFlags: 0

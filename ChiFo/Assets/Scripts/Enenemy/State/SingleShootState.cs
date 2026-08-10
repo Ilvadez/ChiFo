@@ -1,3 +1,4 @@
+using UnityEditor.ShaderGraph.Internal;
 using UnityEngine;
 
 public class SingleShotState : IState
@@ -16,23 +17,29 @@ public class SingleShotState : IState
     public void Update()
     {
         Vector2 direction = FindDirection();
-        _targetAngle = FindAngle(direction);
-        if(Vector2.Dot(direction, _controller.transform.up) >= _controller.SingleShotData.Threshold)
+        _targetAngle = FindAngleToTarget(direction);
+        float angleDifference = Mathf.Abs(Mathf.DeltaAngle(_controller.Rigidbody2D.rotation, _targetAngle));
+        if(angleDifference <= _controller.SingleShotData.AngleThreshold)
         {
-            Object.Instantiate(_controller.SingleShotData.PrefabSingleShot, _controller.SingleShotData.SingleShotPosition);
+            Object.Instantiate(_controller.SingleShotData.PrefabSingleShot, _controller.SingleShotData.FirePoint);
             _controller.SetCoolDown( _controller.SingleShotData.CoolDown);
-            _controller.ChangeState(_controller.IdleState);
+            _controller.ChangeState(_controller.SelectionState);
         }
+        Debug.Log("I shoot");
     }
     public void FixedUpdate()
     {
-        float angle = Mathf.MoveTowardsAngle(_controller.Rigidbody2D.rotation, _targetAngle, 360 / _controller.SingleShotData.RotationTime * Time.fixedDeltaTime);
-        _controller.Rigidbody2D.MoveRotation(angle);
+        Rotate();
     }
     public void Exit()
     {
         
     }
-    private float FindAngle(Vector2 direction) => Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
+    private void Rotate()
+    {
+        float angle = Mathf.MoveTowardsAngle(_controller.Rigidbody2D.rotation, _targetAngle, 360 / _controller.SingleShotData.RotationTime * Time.fixedDeltaTime);
+        _controller.Rigidbody2D.MoveRotation(angle);
+    }
+    private float FindAngleToTarget(Vector2 direction) => Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
     private Vector2 FindDirection() => (_targetPosition - (Vector2)_controller.transform.position).normalized;
 }
