@@ -13,13 +13,13 @@ public class MovementState : IState
     }
     public void Enter()
     {
-        if(_controller.MovementStateData == null || _controller.AvailableMovementPositions.Length <= 1)
+        if (_controller.MovementStateData == null || _controller.AvailableMovementPositions.Length <= 1)
         {
             _controller.ChangeState(_controller.SelectionState);
             return;
         }
         List<Transform> availablePositions = GetAvailablePositions(_controller.AvailableMovementPositions, _controller.transform.position);
-        if(availablePositions.Count == 0)
+        if (availablePositions.Count == 0)
         {
             _controller.ChangeState(_controller.SelectionState);
             return;
@@ -38,9 +38,9 @@ public class MovementState : IState
 
     public void FixedUpdate()
     {
-        _direction = _targetPosition - (Vector2)_controller.transform.position;
+        _direction = _controller.MyMath.FindDirection(_controller.transform.position, _targetPosition);
         Rotate();
-        if(IsAtPlace(_direction, _controller.MovementStateData.StopDistance))
+        if (IsAtPlace(_direction, _controller.MovementStateData.StopDistance))
         {
             _controller.Rigidbody2D.MovePosition(_targetPosition);
             _controller.ChangeState(_controller.SelectionState);
@@ -50,11 +50,10 @@ public class MovementState : IState
 
     public void Update()
     {
-        Debug.Log("I move");
     }
     private void Move()
-    {   
-        if(_canMove)
+    {
+        if (_canMove)
         {
             Vector2 velocity = _direction.normalized * _controller.MovementStateData.MovementSpeed * Time.fixedDeltaTime;
             _controller.Rigidbody2D.MovePosition(_controller.Rigidbody2D.position + velocity);
@@ -62,13 +61,10 @@ public class MovementState : IState
     }
     private void Rotate()
     {
-        if(_canRotate)
+        if (_canRotate)
         {
-            float targetAngle = FindAngle(_direction);
-            float angle = Mathf.MoveTowardsAngle(_controller.Rigidbody2D.rotation, targetAngle, 360 / _controller.MovementStateData.RotationTime * Time.fixedDeltaTime);
-            _controller.Rigidbody2D.MoveRotation(angle);
-            float delta = Mathf.Abs(Mathf.DeltaAngle(_controller.Rigidbody2D.rotation, targetAngle));
-            if(delta <= _controller.MovementStateData.AngleEpsilon)
+            _controller.Rotate.RotationWithConstSpeed(_targetPosition, -90f, 360 / _controller.MovementStateData.RotationTime);
+            if(_controller.Rotate.IsLookAt(_controller.MovementStateData.AngleThreshold))
             {
                 _canMove = true;
                 _canRotate = false;
@@ -78,15 +74,14 @@ public class MovementState : IState
     private List<Transform> GetAvailablePositions(Transform[] positions, Vector2 current)
     {
         List<Transform> result = new List<Transform>(positions.Length);
-        foreach(var pos in positions)
+        foreach (var pos in positions)
         {
-            if(Vector2.Distance(pos.position, current) > _controller.MovementStateData.StopDistance)
+            if (Vector2.Distance(pos.position, current) > _controller.MovementStateData.StopDistance)
             {
                 result.Add(pos);
             }
         }
         return result;
     }
-    private float FindAngle(Vector2 direction) => Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg - 90f;
     private bool IsAtPlace(Vector2 direction, float minDistanceThreshold) => direction.sqrMagnitude <= minDistanceThreshold * minDistanceThreshold;
 }

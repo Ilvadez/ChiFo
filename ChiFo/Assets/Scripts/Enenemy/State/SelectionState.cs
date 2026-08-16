@@ -9,11 +9,13 @@ public class SelectionState : IState
         _controller = controller;
         _statesWeigth.Add(_controller.MovementState, _controller.MovementStateData.ActionWeight);
         _statesWeigth.Add(_controller.SingleShootState, _controller.SingleShotData.ActionWeight);
+        _statesWeigth.Add(_controller.LaserAttack, _controller.LaserData.ActionWeight);
     }
     public void Enter()
     {
         CheckAvailableSingleShot();
         UpdateWeight();
+
     }
 
     public void Exit()

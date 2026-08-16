@@ -15,5 +15,5 @@ MonoBehaviour:
   _stopDistance: 0.1
   _movementSpeed: 5
   _rotationTime: 2
-  _angleEpsilon: 0.5
-  _actionWeight: 0
+  _angleThreshold: 0.2
+  _actionWeight: 3
