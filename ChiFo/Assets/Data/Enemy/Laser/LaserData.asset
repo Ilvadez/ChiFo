@@ -22,8 +22,8 @@ MonoBehaviour:
     rgba: 4284294851
   _timeToAttack: 2
   _laserLifeTime: 1
-  _actionWeigth: 7
-  _attackDelay: 0.1
+  _actionWeigth: 5
+  _attackDelay: 0.15
   _rotationTime: 1.5
   _widthCurve:
     serializedVersion: 2
@@ -49,3 +49,5 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+  _maxStrengthShake: 0.05
+  _audioData: {fileID: 11400000, guid: f490216aa6a3ba44cb9b6320521e89fa, type: 2}

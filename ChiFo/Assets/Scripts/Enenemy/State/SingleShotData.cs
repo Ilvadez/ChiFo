@@ -8,6 +8,9 @@ public class SingleShotData: ScriptableObject
     [SerializeField] private float _coolDown;
     [SerializeField, Range(0f, 1f)] private float _angleThreshold;
     [SerializeField] private float _rotationTime;
+    [Header("Sound")]
+    [SerializeField] private AudioData _audioData;
+    public AudioData AudioData => _audioData;
     public int ActionWeight => _actionWeight;
     public Transform FirePoint => _firePoint;
     public GameObject PrefabSingleShot => _prefabSingleShot;

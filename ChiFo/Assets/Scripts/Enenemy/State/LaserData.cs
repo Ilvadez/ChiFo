@@ -11,7 +11,13 @@ public class LaserData : ScriptableObject
     [SerializeField] private int _actionWeigth;
     [SerializeField] private float _attackDelay;
     [SerializeField] private float _rotationTime;
+    [Header("Animation")]
     [SerializeField] private AnimationCurve _widthCurve;
+    [SerializeField] private float _maxStrengthShake;
+    [Header("Sound")]
+    [SerializeField] private AudioData _audioData;
+    public AudioData AudioData => _audioData;
+    public float MaxStrengthShake => _maxStrengthShake;
     public AnimationCurve WidthCurve => _widthCurve;
     public float RotationTime => _rotationTime;
     public float AttackDelay => _attackDelay;

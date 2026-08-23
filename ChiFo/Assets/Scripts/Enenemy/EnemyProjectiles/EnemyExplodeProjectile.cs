@@ -4,11 +4,15 @@ public class EnemyExplodeProjectile : MonoBehaviour
 {
     private Rigidbody2D _rigidBody;
     private float _currentLifeTime;
+    [SerializeField] DamageData _damageData;
     [SerializeField] private float Speed;
     [SerializeField] private float LifeTime;
     [SerializeField] private bool _isExplode;
     [SerializeField] private GameObject PrefabSmallProjectile;
     [SerializeField] private Transform[] PositionAfterExplode;
+    [Header("Sound")]
+    private Audio _audio;
+    [SerializeField] private AudioData _audioData;
     void Awake()
     {
         _rigidBody = GetComponent<Rigidbody2D>();
@@ -16,12 +20,17 @@ public class EnemyExplodeProjectile : MonoBehaviour
     }
     void Update()
     {
+
         UpdateLifeTime();
         Explode();
     }
     void FixedUpdate()
     {
         Move();
+    }
+    public void SetAudio(Audio enemyAudio)
+    {
+        _audio = enemyAudio;
     }
     private void Move()
     {
@@ -38,6 +47,10 @@ public class EnemyExplodeProjectile : MonoBehaviour
     {
         if(_currentLifeTime <= 0)
         {
+            if(_audio != null)
+            {
+                _audio.PlayOneShot(_audioData.AudioClip, _audioData.AudioVolume, _audioData.AudioPitch);
+            }
             SpawnAfterExplode();
             Destroy(gameObject);
         }
@@ -58,6 +71,10 @@ public class EnemyExplodeProjectile : MonoBehaviour
         if(!collision.CompareTag("Player"))
         {
             return;
+        }
+        if(collision.gameObject.TryGetComponent(out IDamagable damage))
+        {
+            damage.TakeDamage(_damageData.Damage);
         }
         Destroy(gameObject);
     }

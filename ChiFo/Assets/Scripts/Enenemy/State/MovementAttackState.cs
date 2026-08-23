@@ -1,13 +1,14 @@
 using System.Collections.Generic;
 using UnityEngine;
-public class MovementState : IState
+public class MovementAttackState : IState
 {
     private EnemyController _controller;
     private Vector2 _targetPosition;
     private Vector2 _direction;
     private bool _canMove;
     private bool _canRotate;
-    public MovementState(EnemyController enemyController)
+    private float _currentFireCooldown;
+    public MovementAttackState(EnemyController enemyController)
     {
         _controller = enemyController;
     }
@@ -28,6 +29,7 @@ public class MovementState : IState
         _targetPosition = availablePositions[index].position;
         _canMove = false;
         _canRotate = true;
+        _currentFireCooldown = 0f;
     }
 
     public void Exit()
@@ -46,10 +48,13 @@ public class MovementState : IState
             _controller.ChangeState(_controller.SelectionState);
         }
         Move();
+        Shoot();
+        _currentFireCooldown = Mathf.Max(_currentFireCooldown - Time.fixedDeltaTime, 0f);
     }
 
     public void Update()
     {
+        
     }
     private void Move()
     {
@@ -82,6 +87,21 @@ public class MovementState : IState
             }
         }
         return result;
+    }
+    private void Shoot()
+    {
+        if(_currentFireCooldown <= 0 && _canMove)
+        {
+            for(int i = 0; i < _controller.MovementStateData.PositionBullets.Length; i++)
+            {
+                GameObject bullet = Object.Instantiate(_controller.MovementStateData.BulletPrefab, _controller.transform);
+                bullet.transform.localPosition = _controller.MovementStateData.PositionBullets[i];
+                bullet.transform.localRotation = Quaternion.Euler(0f, 0f, _controller.MovementStateData.RotationBullets[i]);
+            }
+            _controller.Audio.PlayOneShot(_controller.MovementStateData.AudioData.AudioClip, _controller.MovementStateData.AudioData.AudioVolume,
+             _controller.MovementStateData.AudioData.AudioPitch);
+            _currentFireCooldown = _controller.MovementStateData.FireRate;
+        }
     }
     private bool IsAtPlace(Vector2 direction, float minDistanceThreshold) => direction.sqrMagnitude <= minDistanceThreshold * minDistanceThreshold;
 }

@@ -62,6 +62,10 @@ public class Projectile : MonoBehaviour
         {
             return;
         }
+        if(collision.gameObject.TryGetComponent<IDamagable>(out IDamagable damagable))
+        {
+            damagable.TakeDamage(_data.Damage);
+        }
         _currentLifeTime = 0f;
     }
 }

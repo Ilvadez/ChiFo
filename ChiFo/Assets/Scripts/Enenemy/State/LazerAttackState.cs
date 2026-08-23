@@ -5,9 +5,11 @@ public class LaserAttackState : IState
 {
     private EnemyController _controller;
     private BoxCollider2D _laserCollider;
-    private float _timeUntilAttack;
     private float _attackDelay;
     private bool _attackStarted;
+    private LaserState _condition;
+    private Sequence fadeOutLaserSequence;
+    private Tween shakeTween;
     public LaserAttackState(EnemyController controller)
     {
         _controller = controller;
@@ -15,34 +17,41 @@ public class LaserAttackState : IState
     }
     public void Enter()
     {
-        _timeUntilAttack = _controller.LaserData.TimeToAttack;
         _attackDelay = _controller.LaserData.AttackDelay;
         _attackStarted = false;
+        _condition = LaserState.IsCharge;
+        ShakeBody(_controller.LaserData.TimeToAttack);
     }
 
     public void Exit()
     {
         _controller.LineRenderer.enabled = false;
         _laserCollider.enabled = false;
+        fadeOutLaserSequence.Kill();
+        shakeTween.Kill();
     }
 
     public void FixedUpdate()
     {
-        if (_timeUntilAttack > 0)
+        if(_condition == LaserState.IsCharge)
         {
-            _timeUntilAttack = UpdateTime(_timeUntilAttack, 0f, _controller.LaserData.TimeToAttack);
             _controller.Rotate.RotationWithConstSpeed(_controller.Player.position, -90f, 360 / _controller.LaserData.RotationTime);
             return;
         }
-        if(_attackDelay > 0)
+        if(_condition == LaserState.IsDelay)
         {
+            if(_attackDelay <= 0)
+            {
+                _condition = LaserState.IsAttack;
+            }
             _attackDelay = UpdateTime(_attackDelay, 0f, _controller.LaserData.AttackDelay);
             return;
         }
-        if (!_attackStarted)
+        if (!_attackStarted && _condition == LaserState.IsAttack)
         {
             ActivateLaserCollider();
             ActivateLaser();
+            PlaySoundEffect();
             FadeOutLaser(_controller.LaserData.LaserLifeTime);
             _attackStarted = true;
         }
@@ -90,9 +99,9 @@ public class LaserAttackState : IState
     }
     private void FadeOutLaser(float timeDuration)
     {
-        Sequence sequence = DOTween.Sequence();
+        fadeOutLaserSequence = DOTween.Sequence();
         Color32 color = _controller.LaserData.Color32;
-        sequence.Join(DOTween.To(() => color.a, alpha =>
+        fadeOutLaserSequence.Join(DOTween.To(() => color.a, alpha =>
         {
             color.a = (byte)alpha;
             _controller.LineRenderer.startColor = color;
@@ -101,13 +110,47 @@ public class LaserAttackState : IState
         0,
         timeDuration));
 
-        sequence.Join(DOTween.To(() => _controller.LineRenderer.widthMultiplier,
+        fadeOutLaserSequence.Join(DOTween.To(() => _controller.LineRenderer.widthMultiplier,
         value => _controller.LineRenderer.widthMultiplier = value,
         0f,
         timeDuration
         ));
-        sequence.OnComplete(
+        fadeOutLaserSequence.OnComplete(
             () =>_controller.ChangeState(_controller.SelectionState)
         );
     }
+    private void ShakeBody(float timeDuration)
+    {
+        Vector2 startPos = _controller.Visual.localPosition;
+        float shakeStrength = 0;
+        shakeTween = DOTween.To(
+        () => shakeStrength,
+        value => shakeStrength = value,
+        _controller.LaserData.MaxStrengthShake,
+        timeDuration
+        ).SetEase(Ease.InQuad).
+        OnUpdate(() =>
+        {
+            Vector2 offset = Random.insideUnitCircle * shakeStrength;
+            _controller.Visual.localPosition = startPos + offset;
+        }
+        ).
+        OnComplete(() =>
+        {
+            _controller.Visual.localPosition = startPos;
+            _condition = LaserState.IsDelay;
+        });
+    }
+    private void PlaySoundEffect()
+    {
+        _controller.Audio.PlayOneShot(_controller.LaserData.AudioData.AudioClip, _controller.LaserData.AudioData.AudioVolume,
+        _controller.LaserData.AudioData.AudioPitch);
+    }
+}
+
+public enum LaserState
+{
+    IsCharge,
+    IsDelay,
+    IsAttack
 }

@@ -51,7 +51,7 @@ public class SelectionState : IState
         foreach(var i in _statesWeigth)
         {
             currentSum += i.Value;
-            if(random <= currentSum)
+            if(random < currentSum)
             {
                 _controller.ChangeState(i.Key);
                 break;

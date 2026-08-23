@@ -1,12 +1,10 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Weapon : MonoBehaviour
 {
-    // [SerializeField] private float _fireRate;
+
     [SerializeField] private WeaponData _data;
     [SerializeField] private Projectile _prefabProjectile;
-    // [SerializeField] private int _capacityPool;
     private float _timeSinceLastShoot;
     private ObjectsPool _projectilePool;
     void Awake()
@@ -22,7 +20,7 @@ public class Weapon : MonoBehaviour
     {
         _timeSinceLastShoot = Mathf.Min(_timeSinceLastShoot + Time.deltaTime, _data.FireRate);
     }
-    public void Shoot()
+    public void Shoot(Audio audio)
     {
         if(CanShoot(_timeSinceLastShoot, _data.FireRate))
         {
@@ -30,6 +28,7 @@ public class Weapon : MonoBehaviour
             Projectile projectile = _projectilePool.GetProjectileFromPool().GetComponent<Projectile>();
             projectile.Launch(transform.position, transform.up);
             projectile.gameObject.SetActive(true);
+            audio.PlayOneShot(_data.AudioData.AudioClip, _data.AudioData.AudioVolume, _data.AudioData.AudioPitch);
         }
     }
     private bool CanShoot(float timeSinceLastShoot, float fireRate)
