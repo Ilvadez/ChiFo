@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.Events;
 
 public class Health : MonoBehaviour, IDamagable
 {
     [SerializeField] private HealthData _healthData;
-
+    public event UnityAction OnTakeDamage;
     private int _currentHealth;
 
     void Awake()
@@ -17,7 +18,7 @@ public class Health : MonoBehaviour, IDamagable
         {
             Time.timeScale = 0;
         }
-        //add animation
+        OnTakeDamage?.Invoke();
     }
 
 }

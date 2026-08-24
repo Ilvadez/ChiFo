@@ -76,6 +76,11 @@ public class EnemyExplodeProjectile : MonoBehaviour
         {
             damage.TakeDamage(_damageData.Damage);
         }
+        if(collision.gameObject.TryGetComponent(out IKnockback knockback))
+        {
+            Vector2 normal = collision.transform.position - transform.position;
+            knockback.KnockBackForce(normal.normalized * _damageData.KnockBackForce);
+        }
         Destroy(gameObject);
     }
 }

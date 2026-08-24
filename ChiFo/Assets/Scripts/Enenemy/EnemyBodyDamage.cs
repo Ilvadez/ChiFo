@@ -3,7 +3,6 @@ using UnityEngine;
 public class EnemyBodyDamage : MonoBehaviour
 {
     [SerializeField] private DamageData _damage;
-    [SerializeField] private int _knockBackForce;
 
     void OnCollisionEnter2D(Collision2D collision)
     {
@@ -18,7 +17,7 @@ public class EnemyBodyDamage : MonoBehaviour
         Vector2 normal = collision.transform.position - transform.position;
         if(collision.gameObject.TryGetComponent(out IKnockback knockback))
         {
-            knockback.KnockBackForce(normal * _knockBackForce);
+            knockback.KnockBackForce(normal.normalized * _damage.KnockBackForce);
         }
     }
 }

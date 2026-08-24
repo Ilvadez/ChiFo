@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: SingleShotData
   m_EditorClassIdentifier: 
   _firePoint: {fileID: 0}
-  _actionWeight: 6
+  _actionWeight: 5
   _prefabSingleShot: {fileID: 3272359974312570635, guid: 0dea205fb8c685649a90182686b19ee4, type: 3}
   _coolDown: 1.5
   _angleThreshold: 0.15

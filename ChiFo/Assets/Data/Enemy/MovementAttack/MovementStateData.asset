@@ -25,4 +25,4 @@ MonoBehaviour:
   - 90
   _bulletPrefab: {fileID: 6555196162608601619, guid: 85f291dd4c1bddd498932be84dd4c0ce, type: 3}
   _audioData: {fileID: 11400000, guid: 7dd4f5e85bdf19e4b8dcbc09f94437ab, type: 2}
-  _actionWeight: 3
+  _actionWeight: 1
