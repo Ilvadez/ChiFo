@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "AudioData", menuName = "Data/AudioData")]
-public class AudioData: ScriptableObject
+public class AudioData : ScriptableObject
 {
     [SerializeField] private AudioClip _audioClip;
     [SerializeField] private float _audioVolume;

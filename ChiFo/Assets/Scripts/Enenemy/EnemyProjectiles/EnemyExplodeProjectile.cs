@@ -38,16 +38,16 @@ public class EnemyExplodeProjectile : MonoBehaviour
     }
     private void UpdateLifeTime()
     {
-        if(_currentLifeTime > 0)
+        if (_currentLifeTime > 0)
         {
             _currentLifeTime -= Time.deltaTime;
         }
     }
     private void Explode()
     {
-        if(_currentLifeTime <= 0)
+        if (_currentLifeTime <= 0)
         {
-            if(_audio != null)
+            if (_audio != null)
             {
                 _audio.PlayOneShot(_audioData.AudioClip, _audioData.AudioVolume, _audioData.AudioPitch);
             }
@@ -57,26 +57,26 @@ public class EnemyExplodeProjectile : MonoBehaviour
     }
     private void SpawnAfterExplode()
     {
-        if(!_isExplode)
+        if (!_isExplode)
         {
             return;
         }
-        foreach(var i in PositionAfterExplode)
+        foreach (var i in PositionAfterExplode)
         {
             Instantiate(PrefabSmallProjectile, i.position, i.rotation);
         }
     }
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(!collision.CompareTag("Player"))
+        if (!collision.CompareTag("Player"))
         {
             return;
         }
-        if(collision.gameObject.TryGetComponent(out IDamagable damage))
+        if (collision.gameObject.TryGetComponent(out IDamagable damage))
         {
             damage.TakeDamage(_damageData.Damage);
         }
-        if(collision.gameObject.TryGetComponent(out IKnockback knockback))
+        if (collision.gameObject.TryGetComponent(out IKnockback knockback))
         {
             Vector2 normal = collision.transform.position - transform.position;
             knockback.KnockBackForce(normal.normalized * _damageData.KnockBackForce);

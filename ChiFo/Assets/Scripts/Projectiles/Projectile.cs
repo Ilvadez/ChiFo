@@ -17,7 +17,7 @@ public class Projectile : MonoBehaviour
     }
     void Update()
     {
-        if(IsAliveTimeEnded(_currentLifeTime))
+        if (IsAliveTimeEnded(_currentLifeTime))
         {
             gameObject.SetActive(false);
             return;
@@ -25,8 +25,8 @@ public class Projectile : MonoBehaviour
         UpdateLifeTime();
     }
     void FixedUpdate()
-    {   
-        Move();        
+    {
+        Move();
     }
     void OnDisable()
     {
@@ -58,11 +58,11 @@ public class Projectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(!collision.CompareTag("Enemy"))
+        if (!collision.CompareTag("Enemy"))
         {
             return;
         }
-        if(collision.gameObject.TryGetComponent<IDamagable>(out IDamagable damagable))
+        if (collision.gameObject.TryGetComponent<IDamagable>(out IDamagable damagable))
         {
             damagable.TakeDamage(_data.Damage);
         }

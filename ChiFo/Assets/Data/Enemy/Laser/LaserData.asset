@@ -50,5 +50,7 @@ MonoBehaviour:
     m_PostInfinity: 2
     m_RotationOrder: 4
   _maxStrengthShake: 0.05
+  _chargedCircle: {fileID: 1146879250559118814, guid: 649c19e7b8c4375439023fdde14cc163, type: 3}
+  _radiusCircle: {x: 0.15, y: 0.15, z: 0.15}
   _audioRealeseLase: {fileID: 11400000, guid: f490216aa6a3ba44cb9b6320521e89fa, type: 2}
   _audioLaserCharge: {fileID: 11400000, guid: 951be052e0a4b5e4aa8b84d26a24bb98, type: 2}

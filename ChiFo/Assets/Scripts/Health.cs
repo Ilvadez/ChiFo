@@ -1,10 +1,12 @@
 using UnityEngine;
-using UnityEngine.Events;
+using System;
 
 public class Health : MonoBehaviour, IDamagable
 {
     [SerializeField] private HealthData _healthData;
-    public event UnityAction OnTakeDamage;
+    [SerializeField] public DeathType Type;
+    public event Action OnTakeDamage;
+    public static event Action<DeathType> OnDeath;
     private int _currentHealth;
 
     void Awake()
@@ -14,12 +16,16 @@ public class Health : MonoBehaviour, IDamagable
     public void TakeDamage(int damage)
     {
         _currentHealth -= damage;
-        if(_currentHealth <= 0)
+        if (_currentHealth <= 0)
         {
-            Time.timeScale = 0;
+            OnDeath?.Invoke(Type);
         }
         OnTakeDamage?.Invoke();
     }
 
 }
-
+public enum DeathType
+{
+    Player,
+    Enemy
+}

@@ -10,26 +10,30 @@ public class SingleShotState : IState
     }
     public void Enter()
     {
-       _targetPos = _controller.Player.position;
+        _targetPos = _controller.Player.position;
     }
     public void Update()
     {
     }
     public void FixedUpdate()
     {
+        if(!_controller.IsAlive)
+        {
+            _controller.ChangeState(_controller.SelectionState);
+        }
         _controller.Rotate.RotationWithConstSpeed(_targetPos, -90f, 360 / _controller.SingleShotData.RotationTime);
-        if(_controller.Rotate.IsLookAt(_controller.SingleShotData.AngleThreshold))
+        if (_controller.Rotate.IsLookAt(_controller.SingleShotData.AngleThreshold))
         {
             EnemyExplodeProjectile projectile = Object.Instantiate(_controller.SingleShotData.PrefabSingleShot, _controller.SingleShotData.FirePoint).GetComponent<EnemyExplodeProjectile>();
             projectile.SetAudio(_controller.Audio);
-            _controller.SetCoolDown( _controller.SingleShotData.CoolDown);
+            _controller.SetCoolDown(_controller.SingleShotData.CoolDown);
             PlaySoundEffect();
             _controller.ChangeState(_controller.SelectionState);
         }
     }
     public void Exit()
     {
-        
+
     }
     private void PlaySoundEffect()
     {

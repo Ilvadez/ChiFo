@@ -17,7 +17,7 @@ public class PlayerAnimation : MonoBehaviour
         _spriteRenderer = GetComponent<SpriteRenderer>();
         _startColor = _spriteRenderer.color;
     }
-    void OnEnable()
+    void OnEnasble()
     {
         _health.OnTakeDamage += HitFlash;
     }
@@ -31,7 +31,7 @@ public class PlayerAnimation : MonoBehaviour
         _hitFlashSuquence?.Kill();
 
         _hitFlashSuquence = DOTween.Sequence().
-        AppendCallback(() =>_spriteRenderer.color = _flashColor).
+        AppendCallback(() => _spriteRenderer.color = _flashColor).
         AppendInterval(_timeFlashDuration).
         AppendCallback(() => _spriteRenderer.color = _startColor).
         AppendInterval(_timeFlashDuration).

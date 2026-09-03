@@ -14,21 +14,21 @@ public class HadlerLaserDamage : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D collision)
     {
-        if(!collision.CompareTag("Player"))
+        if (!collision.CompareTag("Player"))
         {
             return;
         }
-        if(collision.gameObject.TryGetComponent<IDamagable>(out IDamagable damagable))
+        if (collision.gameObject.TryGetComponent<IDamagable>(out IDamagable damagable))
         {
             damagable.TakeDamage(_laserDamage.Damage);
             _collider.enabled = false;
         }
-        if(collision.gameObject.TryGetComponent(out IKnockback knockback))
-        {   
+        if (collision.gameObject.TryGetComponent(out IKnockback knockback))
+        {
             Vector3 position = transform.TransformPoint(_lineRenderer.GetPosition(0));
-            Vector2 normal =(collision.transform.position - position).normalized;
+            Vector2 normal = (collision.transform.position - position).normalized;
             float x = normal.x;
-            if(x < 0)
+            if (x < 0)
             {
                 x = x - _knockMultiplyX;
             }

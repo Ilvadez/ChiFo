@@ -14,9 +14,13 @@ public class LaserData : ScriptableObject
     [Header("Animation")]
     [SerializeField] private AnimationCurve _widthCurve;
     [SerializeField] private float _maxStrengthShake;
+    [SerializeField] private Transform _chargedCircle;
+    [SerializeField] private Vector3 _radiusCircle;
     [Header("Sound")]
     [SerializeField] private AudioData _audioRealeseLase;
     [SerializeField] private AudioData _audioLaserCharge;
+    public Vector3 RadiusCircle => _radiusCircle;
+    public Transform ChargedCircle => _chargedCircle;
     public AudioData RealeseLaser => _audioRealeseLase;
     public AudioData SoundChargeLaser => _audioLaserCharge;
     public float MaxStrengthShake => _maxStrengthShake;
@@ -29,4 +33,5 @@ public class LaserData : ScriptableObject
     public Color32 Color32 => _color32;
     public float TimeToAttack => _timeToAttack;
     public float LaserLifeTime => _laserLifeTime;
+
 }

@@ -3,7 +3,7 @@ using UnityEngine;
 public class SelectionState : IState
 {
     private EnemyController _controller;
-    private Dictionary<IState, int> _statesWeigth= new(4);
+    private Dictionary<IState, int> _statesWeigth = new(4);
     public SelectionState(EnemyController controller)
     {
         _controller = controller;
@@ -13,28 +13,27 @@ public class SelectionState : IState
     }
     public void Enter()
     {
+        if(!_controller.IsAlive)
+        {
+            return;
+        }
         CheckAvailableSingleShot();
         UpdateWeight();
-
     }
-
     public void Exit()
     {
-       
-    }
 
+    }
     public void Update()
     {
-        Debug.Log("I idle");
     }
     public void FixedUpdate()
     {
-        
-    }
 
+    }
     private void CheckAvailableSingleShot()
     {
-        if(_controller.CurrentTimeSingleShot > 0)
+        if (_controller.CurrentTimeSingleShot > 0)
         {
             _statesWeigth[_controller.SingleShootState] = 0;
         }
@@ -48,10 +47,10 @@ public class SelectionState : IState
         int weight = GetActionsWeight();
         int random = Random.Range(0, weight);
         int currentSum = 0;
-        foreach(var i in _statesWeigth)
+        foreach (var i in _statesWeigth)
         {
             currentSum += i.Value;
-            if(random < currentSum)
+            if (random < currentSum)
             {
                 _controller.ChangeState(i.Key);
                 break;
@@ -61,7 +60,7 @@ public class SelectionState : IState
     private int GetActionsWeight()
     {
         int weight = 0;
-        foreach(var i in _statesWeigth)
+        foreach (var i in _statesWeigth)
         {
             weight += i.Value;
         }

@@ -1,7 +1,7 @@
 using UnityEngine;
 
 [CreateAssetMenu(menuName = "Data/ProjectileStat")]
-public class ProjectilesData: ScriptableObject
+public class ProjectilesData : ScriptableObject
 {
     [SerializeField] private float _speed;
     [SerializeField] private float _lifeTime;

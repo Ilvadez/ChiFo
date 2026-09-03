@@ -369,6 +369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _laserDamage: {fileID: 11400000, guid: f6ad01d6130fd51458505342425512f4, type: 2}
+  _knockMultiplyX: 0.4
 --- !u!1 &5541123490914258011
 GameObject:
   m_ObjectHideFlags: 0
@@ -520,6 +521,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _healthData: {fileID: 11400000, guid: 0f7179f055c13ca429119ed319e587cc, type: 2}
+  _type: 1
 --- !u!114 &5301784349289258122
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -532,8 +534,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f743b5efe314e0941a036079ccc194e3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _damage: {fileID: 11400000, guid: f6ad01d6130fd51458505342425512f4, type: 2}
-  _knockBackForce: 10
+  _damage: {fileID: 11400000, guid: 2da6088217c068d439a5472b533b3b97, type: 2}
 --- !u!1 &8765774892489091272
 GameObject:
   m_ObjectHideFlags: 0

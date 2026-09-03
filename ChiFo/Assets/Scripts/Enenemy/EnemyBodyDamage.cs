@@ -6,16 +6,16 @@ public class EnemyBodyDamage : MonoBehaviour
 
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if(!collision.collider.CompareTag("Player"))
+        if (!collision.collider.CompareTag("Player"))
         {
             return;
         }
-        if(collision.gameObject.TryGetComponent(out IDamagable damagable))
+        if (collision.gameObject.TryGetComponent(out IDamagable damagable))
         {
             damagable.TakeDamage(_damage.Damage);
         }
         Vector2 normal = collision.transform.position - transform.position;
-        if(collision.gameObject.TryGetComponent(out IKnockback knockback))
+        if (collision.gameObject.TryGetComponent(out IKnockback knockback))
         {
             knockback.KnockBackForce(normal.normalized * _damage.KnockBackForce);
         }

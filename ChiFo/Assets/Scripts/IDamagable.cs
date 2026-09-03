@@ -1,8 +1,8 @@
-using UnityEngine.Events;
+using System;
 
 public interface IDamagable
 {
-    public event UnityAction OnTakeDamage;
+    public event Action OnTakeDamage;
     public void TakeDamage(int damage);
 }
 

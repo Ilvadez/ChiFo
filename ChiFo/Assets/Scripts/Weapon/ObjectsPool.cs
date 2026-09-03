@@ -13,7 +13,7 @@ public class ObjectsPool
     public void CreatePool(GameObject prefabs, Transform parent)
     {
         _pool = new(_capacityPool);
-        for(int i = 0; i < _capacityPool; i++)
+        for (int i = 0; i < _capacityPool; i++)
         {
             GameObject projectile = Object.Instantiate(prefabs, parent);
             _pool.Add(projectile);
@@ -22,9 +22,9 @@ public class ObjectsPool
     }
     public GameObject GetProjectileFromPool()
     {
-        foreach(var i in _pool)
+        foreach (var i in _pool)
         {
-            if(!i.gameObject.activeSelf)
+            if (!i.gameObject.activeSelf)
             {
                 return i;
             }

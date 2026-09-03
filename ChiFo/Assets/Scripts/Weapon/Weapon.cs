@@ -22,7 +22,7 @@ public class Weapon : MonoBehaviour
     }
     public void Shoot(Audio audio)
     {
-        if(CanShoot(_timeSinceLastShoot, _data.FireRate))
+        if (CanShoot(_timeSinceLastShoot, _data.FireRate))
         {
             _timeSinceLastShoot = 0;
             Projectile projectile = _projectilePool.GetProjectileFromPool().GetComponent<Projectile>();

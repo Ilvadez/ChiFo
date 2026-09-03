@@ -25,6 +25,10 @@ public class PlayerMovement : MonoBehaviour, IKnockback
     }
     private void FixedUpdate()
     {
+        if(!_input.InputEnabled)
+        {
+            return;
+        }
         MoveBody();
         RotateBody();
     }
@@ -33,7 +37,7 @@ public class PlayerMovement : MonoBehaviour, IKnockback
         _isImpulse = true;
         _rigidBody.linearVelocity = Vector2.zero;
         _rigidBody.AddForce(force, ForceMode2D.Impulse);
-        if(_knockbackImpulse != null)
+        if (_knockbackImpulse != null)
         {
             StopCoroutine(_knockbackImpulse);
         }
@@ -52,7 +56,7 @@ public class PlayerMovement : MonoBehaviour, IKnockback
     }
     private void MoveBody()
     {
-        if(!_isImpulse)
+        if (!_isImpulse)
         {
             _rigidBody.MovePosition(_rigidBody.position + _velocity * Time.fixedDeltaTime);
         }
